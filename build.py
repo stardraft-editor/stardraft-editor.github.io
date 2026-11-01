@@ -1,7 +1,7 @@
 """Builds the StarDraft 2 website (index.html, served at https://stardraft-editor.github.io) from the roadmap,
 docs/project/ROADMAP.md in stardraft-editor/stardraft. The page is managed here, apart from the program.
 
-ROADMAP.md is the source. The page shows its "## Now", "## Next" and "## Later" sections. An item is
+ROADMAP.md is the source. The page shows its "## Now", "## Next" and "## Later" sections (those it has). An item is
 "- [ ] **R<n> Title.** *Tag:* area." and then, indented, a short paragraph that tells what the feature is.
 The page shows the title and that paragraph. The paragraphs after it are only in ROADMAP.md.
 
@@ -314,7 +314,7 @@ def build(items, intros):
         f'{"<p class=badge data-i18n=soon>" + L["soon"] + "</p>" if pid == "mod" else ""}</div>'
         for pid, n, ic, text in PERSONAS)
     buckets = []
-    for name in BUCKETS:
+    for name in (b for b in BUCKETS if b in intros):  # a section that ROADMAP.md does not have is not shown
         cards = "\n".join(item_html(i) for i in items if i["bucket"] == name)
         body = (f'<ul class="items">\n{cards}\n      </ul>' if cards
                 else f'<p class="empty" data-i18n="empty">{L["empty"]}</p>')
